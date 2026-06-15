@@ -1,0 +1,17 @@
+# API服务 systemd 配置
+# 将此文件复制到 /etc/systemd/system/api_server.service
+
+[Unit]
+Description=Automatic Scanning API Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/automatic_scanning
+ExecStart=/opt/automatic_scanning/venv/bin/python3 api_server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
