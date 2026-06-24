@@ -1,0 +1,23 @@
+# Web框架
+flask>=2.0.0
+
+# RSA加密（签名验证）
+pycryptodome>=3.15.0
+
+# HTTP请求
+requests>=2.28.0
+curl_cffi>=0.5.0
+
+# 重试机制
+tenacity>=8.0.0
+
+# 面单渲染：条码 + 图片 + Playwright浏览器截图
+python-barcode>=0.15.1
+Pillow>=9.0.0
+playwright>=1.35.0
+
+# 中文地址省市区解析（可选，用于财务中心地址解析）
+cpca>=0.0.5
+
+# Windows 平台下用于热敏打印机输出（Linux 下不需要，跳过也可运行）
+pywin32>=305

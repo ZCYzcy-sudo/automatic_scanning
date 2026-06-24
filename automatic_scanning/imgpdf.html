@@ -1,0 +1,243 @@
+post:charset=丂tid=08AAAAB172130_2act=printbrowseurl=https://wd.jtexpress.com.cn/app/operatingplatformIndex/returnAndForwardMaintain?title=%E9%80%80%E8%BD%AC%E4%BB%B6%E7%AE%A1%E7%90%86&resourceId=28290companyname=深圳云路供应链科技有限公司license=9B32B3CAB83F42F52AAC6AC6F8801D7A374licensea=深圳雲路供應鏈科技有限公司licenseb=8DB5C879EA93FE3CB1BDD5E34CB7CB151CClicensec=Shenzhen Yunlu Supply Chain Technology Co., Ltd.licensed=37A8526098B15B8CD0F8000C23C7E041263orient=1pagewidth=76mmpageheight=130mmitemcount=31_itemstylenames=;content1_beginpage=01_beginpagea=01_type=41_top=01_left=01_width=100%1_height=100%1_content=
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>退回面单-一联</title>
+    <style>
+      html {font-family:"新宋体";font-size:9pt;}
+      div {box-sizing:border-box;}
+      .preview {margin-left:30px;}
+      .viewer-pdf-toolbar {width:300px;}
+      #demoContainer {width:380px;background:#fff;float:left;margin-right:40px;}
+      .pdfDom {width:290px;height:491px;box-sizing:border-box;position:relative;overflow:hidden;}
+      .pdfDom .top-bar {height:53px;border-bottom:1px solid #000;position:relative;}
+      .pdfDom .one-code-box {height:60px;border-bottom:1px solid #000;}
+      .pdfDom .two-code-box {height:56px;border-bottom:1px solid #000;} /* 新增 */
+      .pdfDom .three-code {height:45px;border-bottom:1px solid #000;line-height:45px;font-size:22px;font-weight:bold;text-align:center;}
+      .pdfDom .one-info-box {height:136px;border-bottom:1px solid #000;font-size: 8pt;}
+      .split-column .left {width:38px;float:left;}
+      .split-column .left-1 {width:40px;float:left;}
+      .split-column .left-2 {width:46px;float:left;}
+      .split-column .left.custom-width {width:180px;border-right:1px solid #ccc;}
+      .split-column .right {float:left;}
+      .split-column .custom-width-1  {width: 110px;float:right;}
+      .split-column .right .network {font-size:13px;line-height:18px;font-weight:normal;height:30px;}
+      .split-column .right .network-1 {line-height:16px;}
+      .padding-tb-10 {padding:10px 0px;}
+      .padding-tb-5 {padding-top:5px;padding-bottom:5px;}
+      .padding-tb-2 {padding-top:2px;padding-bottom:2px;}
+      .padding-l-10 {padding-left:10px;}
+      .margin-top-15 {margin-top:15px;}
+      .margin-top-10 {margin-top:10px;}
+      .margin-top-8 {margin-top:8px;}
+      .margin-top-6 {margin-top:6px;}
+      .margin-top-4 {margin-top:4px;}
+      .margin-top-2 {margin-top:2px;}
+      .height-91 {height:91px;}
+      .height-83 {height:83px;}
+      .border-bottom-dashed {border-bottom:1px dashed grey;}
+      .border-right-dashed {border-right:1px dashed grey;}
+      .border-right-solid {border-right:1px solid grey;}
+      .text-center {text-align:center;}
+      .text-right {text-align:right;}
+      .cancel {
+        background-color: #000;
+        color: #fff;
+        font-size: 30px;
+        line-height: 53px;
+        height: 52px;
+        width: 110px;
+        text-align: center;
+      }
+      .cancel-1 {width:378px;height:83px;}
+      .cancel-2 {width:175px;height:59px;}
+      .cancel-3 {width: 26px;margin-top:28px;}
+      .cancel-4 {width: 20px;margin-top: 8px;}
+      .mini-text {font-size:8px;line-height:10px;white-space: nowrap;}
+      .word-wrap-all {word-break:break-all;}
+      .width-all {width:100%;}
+      .weight-bold {font-weight:bold;}
+      .padding-top-8{padding-top: 8px;}
+      .color-188{color: rgb(188, 188, 188);line-height: 16px;}
+      .remark{height:59px;position:relative;}
+      .width-250{
+        width:250px;
+      }
+      .width-220{
+        width:220px;
+      }
+      .width-190{
+        width:190px;
+      }
+      .width-170{
+        width:170px;
+      }
+      .width-120{
+        width:110px;
+      }
+      .width-110{
+        width:110px;
+      }
+      .width-70{
+        width:70px;
+      }
+      .height-30{
+        height:40px;
+      }
+      .height-20{
+        height:20px;
+      }
+      .height-18{
+        height:20px;
+      }
+      .height-52{
+        height:52px
+      }
+      .height-87{
+        height:87px;
+      }
+      .cancellation{
+        position:fixed;
+        top:155px;
+        left:10px;
+        display:none;
+      }
+      .cancellation .cancel-img{
+        width:200px;
+        height:110px;
+      }
+      .tisp{
+        width:20mm;
+        height: 5mm;
+        line-height:5mm;
+        background:#000;
+        position:absolute;
+        bottom:1mm;
+        right:0;
+        display:none;
+        text-align:center;
+        color: #fff;
+        font-size: 12px;
+      }
+      .tisp .tisp-text{
+        
+      }
+      .tui-box{
+        height:87px;
+        border-bottom:1px solid #000;
+        position:relative;
+      }
+      .tui-box .left{
+        height:86px;
+        font-size: 14pt;
+        line-height: 44px;
+      }
+      .tui-box .right .top{
+        height:47px;
+        font-size: 8pt;
+        border-bottom:1px dashed grey;
+        position: relative;
+      }
+      .tui-box .right .top .dw{
+        position:absolute;
+        right: 0;
+        top: 0;
+        height:47px;
+        width: 47px;
+      }
+      .tui-box .right .bottom{
+        height:39px;
+        font-size: 7pt;
+        line-height: 15px;
+      }
+    </style>
+  </head> 
+  <body>
+   <div class="clearfix fl" id="demoContainer" >
+      <div class="pdfDom">
+        <div class="cancellation">
+          <img class="cancel-img" src="">
+        </div>
+        <!-- 一联信息 -->
+        <div class="top-bar split-column">
+          <div class="left custom-width"></div>
+          <div class="custom-width-1 text-center">
+            <!-- <img class="cancel" src="./icon_reback.png"> -->
+            <div class="cancel">退回件</div>
+            <!-- <div class="mini-text">2026-04-29 17:21:27</div> -->
+          </div>
+        </div>
+        <div class="three-code">
+        432 K841-00 005
+        </div>
+        <div class="one-code-box">
+        </div>
+        <div class="one-info-box width-all">
+          <div class="height-83 width-all border-bottom-dashed split-column">
+            <div class="left border-right-dashed text-center height-83">
+              <img class="cancel-3" src="data:image/png;base64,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" alt="收">
+            </div>
+            <div class="right padding-l-10 padding-tb-5 height-83 width-250">
+              <div class="split-column height-20">
+                <div class="left-2" style="margin-top:2px;font-size: 13px;">网点：</div>
+                <div class="right word-wrap-all network width-190">义乌凌云网点</div>
+              </div>
+              <div class="split-column margin-top-8 height-18">
+                <div class="split-column width-all">
+                  <div class="right width-170"><span>梁**</span></div>
+                  <div class="right width-70"><span>*******0410</span></div>
+                </div>
+              </div>
+              <div class="split-column height-20">
+                <div class="left-2"></div>
+                <div class="right word-wrap-all">浙江省金华市义乌市北苑街道凌云8区102幢一单元门面</div>
+              </div>
+            </div>
+          </div>
+          <div class="height-52 width-all split-column">
+          <div class="left border-right-dashed text-center height-52">
+              <img class="cancel-4" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABgCAIAAAAM4sItAAAACXBIWXMAAC4jAAAuIwF4pT92AAADl0lEQVR4nO2c4ZGzIBCGzTfXgC3QAimBlGBKoAWvBCyBK8ErgZSAJWgJWoLfTJzxcqwhKALm4PmVI6h5gV0WWO80jmMWK/+iVZ7Ee6eqquv1Glr4ndEjQgiE0PRcxpjPRy/iSXzf95RSpd2llKCiVzwN+2EY8jxXCq/X6zAMoK5HfLY051wRVpYlqOUPr+LHcWSMKfrbtgW1POFb/DiOivETQkAVTwQQ3/f97PMn6roGtXygC2+rqgJlP2CMCSGg2Iimac7n81wTIdS27WY/d7vdmqYBxRmlFHrZX2gaWOmft+OlN0nhbawk8WYEnJANWeukPkCJc76+vqqqUmb7157ZAQHEZ1nWdd3n56dSAoNf1wSwebiYYYz5V34I8YSQsixBLR8EEN913eOfoZSHEX+73ebPCKHNMbI9vsU3TfM47OH2jk903t5msfGM7+/vx28CdnumX9gsEravIAihpZ9pRApvYyVq8TqHpwdjXBSFUuXZpN113eVyUWb46Q5FUWgWJF3XKT5yRgmQt+BhsSWl1MjLsizPc8aYEAJc6hbn4uFetZ6yLDnn4DZOcCheCIExhp08nVJxzqHVPEIpdX2e50Q85xzKnowc7ogwxhYrzxRF4agV9hQvpdQMckopuOKHtm01107s3go7iGd3wE/91eHmzoxz/jLm3asVtojnnDPGns1qj+R5vs17tW1rcn9KqY13NBLPOV8b0iOEdnHajDH9NGlz1Gva83rP/EhRFLufvdV1/cwWMMaguimm4vu+1++uEkJcz0xCCNgHNukdK2x+0Qg9zMYKUsq5CSxzG1aIr+t6euTkbMNm1Egpy7Ls+x58swL1iFqzkBjuIIQWh0BY9KfpU4ctOE6lnYQQ4MK/wGKgkTYzYiVq8QESkixR1hGLxmxIGvaxksTHygrxTdOcvLCYUeiCFeIxxvqF3V4sxKHBxU87M6Bsf7xlJiWb38pecUuoY+/U87GSxMdKEh8rVonHp9MJlL0TadjHShJvjJItDuLUPx3ewvcEXODt1eoV4pUsOnccUby333RE8TANAFTZiJLDoU/O2rFp3s/b72h9byYenqDb7HmFea/uJZfLZfE9DHgOb7XbCSbdQ2D4hgt0Q6s46LA3fOsK5iet4rg2/1I8xtgyNDyueL0xTxlRljv8B3V4EHJnahTL0T6j+4chf560pI2VJD5WkvhYSeJjJYmPlSQ+VpL4WIlXfJZl/wEgUTXTaEfcjQAAAABJRU5ErkJggg==" alt="寄">
+            </div>
+            <div class="right split-column padding-l-10 padding-tb-5 height-52 width-250">
+              <div class="height-20">
+                <div class="split-column width-all">
+                  <div class="right width-170"><span>小*</span></div>
+                  <div class="right width-70"><span>*******8148</span></div>
+                </div>
+              </div>
+              <div class="left-1"></div>
+              <div class="right word-wrap-all">福建省福州市台江区后洲街道君临天华中通快递</div>
+            </div>
+          </div>
+        </div>
+        <div class="two-code-box">
+        </div>
+        <div class="tui-box split-column">
+          <div class="left border-right-dashed text-center height-87 padding-top-8">退</div>
+          <div class="right height-87 width-250">
+            <div class="top width-all padding-l-10 padding-tb-5">
+              <div class="width-250">客户名称：<span>张书振P-梁海斌C-宇明家纺家居馆</span></div>
+              <div class="width-250">收派员：<span>马剑锋</span></div>
+              
+            </div>
+            <div class="bottom width-all padding-l-10 padding-tb-5">
+              <div class="width-250">操作单位：<span>义乌新凌云集散点</span></div>
+              <div class="width-250">操作时间：<span>2026-04-29 17:21:30</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="remark split-column padding-tb-10">
+          <div class="left text-right padding-l-10">备注</div>
+          <div class="tisp">
+            补打
+          </div>
+          <span style="position:absolute;bottom:2mm;right:3mm;font-size: 12px;z-index: 99;">陌生包裹,切勿扫码,谨防诈骗</span>
+          <div class="right padding-l-10 color-188"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+  </html>2_itemstylenames=;alignjustify;content;fontname2_beginpage=02_beginpagea=02_alignjustify=22_type=92_top=1052_left=432_width=2502_height=462_content=JT54808147577162_fontname=128Auto3_itemstylenames=;alignjustify;content;fontname;fontsize3_beginpage=03_beginpagea=03_alignjustify=23_type=93_top=3003_left=433_width=2503_height=463_content=JT54808147577163_fontname=128Auto3_fontsize=9count_itemstylenames=

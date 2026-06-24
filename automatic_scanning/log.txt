@@ -1,0 +1,19 @@
+=======================================================
+  自动扫描 API Server 启动中...
+  数据库初始化...
+  认证服务初始化...
+  揽收账号登录...
+C:\Users\admin\Desktop\automatic_scanning\automatic_scanning
+C:\Users\admin\Desktop\automatic_scanning\config.ini
+初始化读取ini
+  启动定时任务...
+=======================================================
+  本机:    http://127.0.0.1:8765
+  局域网:   http://192.168.1.10:8765
+  健康检查: http://127.0.0.1:8765/api/health
+  状态查询: http://127.0.0.1:8765/api/status
+  实时日志: http://127.0.0.1:8765/api/events
+  登录接口: POST http://127.0.0.1:{port}/api/auth/login
+=======================================================
+ * Serving Flask app 'api_server'
+ * Debug mode: off

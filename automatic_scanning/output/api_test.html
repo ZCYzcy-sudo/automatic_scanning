@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API 测试面板 — 自动扫描打单（带认证）</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", sans-serif; background: #f0f2f5; padding: 20px; }
+h1 { font-size: 20px; margin-bottom: 16px; color: #1a1a2e; }
+.card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card h3 { font-size: 15px; margin-bottom: 10px; color: #333; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input, button, select { padding: 6px 12px; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 13px; }
+input { flex: 1; min-width: 200px; }
+button { background: #1677ff; color: #fff; border: none; cursor: pointer; white-space: nowrap; }
+button:hover { background: #4096ff; }
+button.logout-btn { background: #ff4d4f; }
+button.logout-btn:hover { background: #ff7875; }
+pre { background: #1a1a2e; color: #a6e22e; padding: 10px; border-radius: 4px; font-size: 12px; overflow-x: auto; max-height: 300px; margin-top: 8px; white-space: pre-wrap; word-break: break-all; }
+.status-ok { color: #52c41a; font-weight: bold; }
+.status-err { color: #ff4d4f; font-weight: bold; }
+#events { background: #1a1a2e; color: #66d9ef; font-size: 11px; padding: 10px; border-radius: 4px; max-height: 200px; overflow-y: auto; font-family: Consolas, monospace; margin-top: 8px; }
+#events .time { color: #888; }
+.token-display { background: #f5f5f5; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 12px; word-break: break-all; }
+.login-status { display: flex; align-items: center; gap: 8px; padding: 8px; background: #e6f7ff; border-radius: 4px; margin-bottom: 10px; }
+.login-status.logged-in { background: #f6ffed; }
+.login-status .user-info { font-weight: bold; color: #1890ff; }
+.login-status.logged-in .user-info { color: #52c41a; }
+</style>
+</head>
+<body>
+
+<h1>自动扫描打单 — API 测试面板（带认证）</h1>
+
+<div class="card">
+  <h3>服务地址</h3>
+  <div class="row">
+    <input id="baseUrl" value="http://127.0.0.1:8765" style="max-width:400px;" />
+    <button onclick="getStatus()">系统状态</button>
+  </div>
+  <pre id="healthResult"></pre>
+</div>
+
+<div class="card">
+  <h3>🔐 用户登录 / 登出</h3>
+  <div id="loginStatus" class="login-status">
+    <span class="user-info">未登录</span>
+    <button onclick="showLoginForm()">登录</button>
+  </div>
+  
+  <div id="loginForm" style="display: none;">
+    <div class="row">
+      <input id="loginUsername" placeholder="用户名" />
+      <input id="loginPassword" type="password" placeholder="密码" />
+      <button onclick="doLogin()">登录</button>
+      <button onclick="doRegister()">注册</button>
+    </div>
+    <pre id="loginResult"></pre>
+  </div>
+  
+  <div id="tokenInfo" style="display: none;">
+    <div class="token-display" id="tokenDisplay"></div>
+    <div class="row" style="margin-top: 8px;">
+      <span id="expireTime"></span>
+      <button class="logout-btn" onclick="doLogout()">登出</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>POST /api/scan — 扫码入库（需要认证）</h3>
+  <div class="row">
+    <input id="scanCode" placeholder="运单号，如 JT1234567890123" />
+    <button onclick="doScan()">扫码</button>
+  </div>
+  <pre id="scanResult"></pre>
+</div>
+
+<div class="card">
+  <h3>SSE /api/events — 实时日志</h3>
+  <button onclick="startEvents()">开始监听</button>
+  <button onclick="stopEvents()">停止</button>
+  <div id="events"></div>
+</div>
+
+<script>
+const BASE = () => document.getElementById("baseUrl").value.replace(/\/+$/, "");
+
+let token = localStorage.getItem("auth_token") || "";
+let expiresAt = localStorage.getItem("expires_at") || "";
+
+function setResult(id, ok, text) {
+  const el = document.getElementById(id);
+  el.className = ok ? "status-ok" : "status-err";
+  el.textContent = text;
+}
+
+function updateLoginStatus() {
+  const statusEl = document.getElementById("loginStatus");
+  const formEl = document.getElementById("loginForm");
+  const tokenEl = document.getElementById("tokenInfo");
+  
+  if (token) {
+    statusEl.className = "login-status logged-in";
+    statusEl.innerHTML = `<span class="user-info">已登录</span>`;
+    formEl.style.display = "none";
+    tokenEl.style.display = "block";
+    document.getElementById("tokenDisplay").textContent = `Bearer ${token}`;
+    document.getElementById("expireTime").textContent = `过期时间: ${expiresAt}`;
+  } else {
+    statusEl.className = "login-status";
+    statusEl.innerHTML = `<span class="user-info">未登录</span><button onclick="showLoginForm()">登录</button>`;
+    formEl.style.display = "none";
+    tokenEl.style.display = "none";
+  }
+}
+
+function showLoginForm() {
+  document.getElementById("loginForm").style.display = "block";
+}
+
+async function doRegister() {
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  if (!username || !password) {
+    setResult("loginResult", false, "请输入用户名和密码");
+    return;
+  }
+  
+  try {
+    const r = await fetch(BASE() + "/api/user", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({username, password}),
+    });
+    const j = await r.json();
+    setResult("loginResult", j.ok, JSON.stringify(j, null, 2));
+  } catch(e) { 
+    setResult("loginResult", false, "请求失败: " + e.message); 
+  }
+}
+
+async function doLogin() {
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  if (!username || !password) {
+    setResult("loginResult", false, "请输入用户名和密码");
+    return;
+  }
+  
+  try {
+    const r = await fetch(BASE() + "/api/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({username, password}),
+    });
+    const j = await r.json();
+    setResult("loginResult", j.ok, JSON.stringify(j, null, 2));
+    
+    if (j.ok && j.token) {
+      token = j.token;
+      expiresAt = j.expires_at || "";
+      localStorage.setItem("auth_token", token);
+      localStorage.setItem("expires_at", expiresAt);
+      updateLoginStatus();
+    }
+  } catch(e) { 
+    setResult("loginResult", false, "请求失败: " + e.message); 
+  }
+}
+
+async function doLogout() {
+  try {
+    const r = await fetch(BASE() + "/api/logout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+    });
+    const j = await r.json();
+    setResult("loginResult", j.ok, JSON.stringify(j, null, 2));
+  } catch(e) { 
+    setResult("loginResult", false, "请求失败: " + e.message); 
+  } finally {
+    token = "";
+    expiresAt = "";
+    localStorage.removeItem("auth_token");
+    localStorage.removeItem("expires_at");
+    updateLoginStatus();
+  }
+}
+
+async function getStatus() {
+  try {
+    const r = await fetch(BASE() + "/api/status");
+    const j = await r.json();
+    setResult("healthResult", true, JSON.stringify(j, null, 2));
+  } catch(e) { setResult("healthResult", false, "请求失败: " + e.message); }
+}
+
+async function doScan() {
+  if (!token) {
+    setResult("scanResult", false, "请先登录！");
+    return;
+  }
+  
+  const code = document.getElementById("scanCode").value.trim();
+  if (!code) { 
+    setResult("scanResult", false, "请输入运单号"); 
+    return; 
+  }
+  
+  try {
+    const r = await fetch(BASE() + "/api/scan", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({code}),
+    });
+    const j = await r.json();
+    setResult("scanResult", j.ok, JSON.stringify(j, null, 2));
+  } catch(e) { setResult("scanResult", false, "请求失败: " + e.message); }
+}
+
+let es = null;
+function startEvents() {
+  stopEvents();
+  es = new EventSource(BASE() + "/api/events");
+  es.onmessage = (e) => {
+    const d = JSON.parse(e.data);
+    if (d.type === "ping") return;
+    const div = document.getElementById("events");
+    const el = document.createElement("div");
+    el.innerHTML = '<span class="time">[' + d.time + ']</span> ' + d.msg;
+    div.appendChild(el);
+    div.scrollTop = div.scrollHeight;
+  };
+}
+function stopEvents() { if (es) { es.close(); es = null; } }
+
+updateLoginStatus();
+getStatus();
+</script>
+</body>
+</html>
